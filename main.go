@@ -19,7 +19,17 @@ func main() {
 			day := cmd.Int8Arg("day")
 			inputPath := cmd.StringArg("path")
 
-			fmt.Printf("Placeholder for solution of day %d with input %s\n", day, inputPath)
+			problemInput, _ := readLinesFromFile(inputPath)
+
+			var solution string
+			switch day {
+			case 1:
+				solution = solve(problemInput)
+			default:
+				solution = "Solution for day not yet implemented or invalid day."
+			}
+
+			fmt.Printf("Solution:\n%s\n", solution)
 			return nil
 		},
 	}
